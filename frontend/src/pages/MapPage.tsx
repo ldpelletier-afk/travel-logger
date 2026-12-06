@@ -803,7 +803,7 @@ export default function MapPage() {
 
         <label className="map-basemap-toggle">
           <input type="checkbox" checked={showBasemap} onChange={(e) => setShowBasemap(e.target.checked)} />
-          OpenStreetMap background (network)
+          OpenStreetMap<span className="map-basemap-label-extra"> background (network)</span>
         </label>
 
         {tooltip && (

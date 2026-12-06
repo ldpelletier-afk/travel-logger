@@ -25,7 +25,7 @@ function CountyCounter() {
         <span key={c.country} className="county-counter-item" title={`${COUNTRY_LABEL[c.country]}: ${c.percent}%`}>
           <span className="county-counter-flag">{COUNTRY_LABEL[c.country]}</span>
           <strong>{c.visited.toLocaleString()}</strong>
-          <span className="county-counter-of">/ {c.total.toLocaleString()} {COUNTRY_UNIT[c.country]}</span>
+          <span className="county-counter-of" data-total={`/ ${c.total.toLocaleString()}`}>/ {c.total.toLocaleString()} {COUNTRY_UNIT[c.country]}</span>
         </span>
       ))}
     </div>

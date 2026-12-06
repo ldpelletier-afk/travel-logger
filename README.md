@@ -58,6 +58,10 @@ scripts/start.sh      # starts both servers, opens your browser
 scripts/stop.sh       # stops them
 ```
 
+**On your iPhone:** see [docs/iphone.md](docs/iphone.md). It covers a private
+Tailscale link to your Mac, adding the app to your Home Screen, and logging
+places with your phone's GPS.
+
 If you'd like a double-clickable Desktop shortcut for those, see
 [docs/desktop-launcher.md](docs/desktop-launcher.md).
 

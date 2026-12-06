@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
-import { Trash2, Star, Loader2, Search, MapPin } from 'lucide-react'
+import { Trash2, Star, Loader2, Search, MapPin, LocateFixed } from 'lucide-react'
 import {
   createCategory,
   createEntry,
@@ -53,6 +53,8 @@ export default function EntryFormPage() {
   const [geocoding, setGeocoding] = useState(false)
   const [geocodeResults, setGeocodeResults] = useState<GeocodeResult[] | null>(null)
   const [geocodeError, setGeocodeError] = useState<string | null>(null)
+  const [locating, setLocating] = useState(false)
+  const [locateError, setLocateError] = useState<string | null>(null)
 
   const [showNewCategory, setShowNewCategory] = useState(false)
   const [newCatName, setNewCatName] = useState('')
@@ -261,6 +263,35 @@ export default function EntryFormPage() {
     } finally {
       setGeocoding(false)
     }
+  }
+
+  function handleUseMyLocation() {
+    setLocateError(null)
+    if (!('geolocation' in navigator)) {
+      setLocateError('This browser can’t share its location.')
+      return
+    }
+    if (!window.isSecureContext) {
+      setLocateError('Location only works over https:// (e.g. your Tailscale address) or on localhost.')
+      return
+    }
+    setLocating(true)
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setLatitude(pos.coords.latitude.toFixed(6))
+        setLongitude(pos.coords.longitude.toFixed(6))
+        setLocating(false)
+      },
+      (err) => {
+        setLocating(false)
+        setLocateError(
+          err.code === err.PERMISSION_DENIED
+            ? 'Location permission was denied. Allow it for this site in Settings and try again.'
+            : 'Couldn’t get your location. Try again, or enter coordinates by hand.',
+        )
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
+    )
   }
 
   function applyGeocodeResult(r: GeocodeResult) {
@@ -513,6 +544,14 @@ export default function EntryFormPage() {
             ))}
           </div>
         )}
+
+        <div className="location-actions">
+          <button type="button" className="btn-secondary" onClick={handleUseMyLocation} disabled={locating}>
+            {locating ? <Loader2 size={14} className="spin" /> : <LocateFixed size={14} />}
+            Use my current location
+          </button>
+        </div>
+        {locateError && <div className="form-error">{locateError}</div>}
 
         <div className="form-row">
           <label className="form-field">
